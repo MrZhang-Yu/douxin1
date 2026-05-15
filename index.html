@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <!-- 针对手机屏幕优化：设置视口宽度为设备宽度，初始缩放比例为1，禁止用户缩放（提升移动端体验） -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>豆昕 · 专属展示</title>
+    <style>
+        /* 全局样式重置 & 基础移动端适配 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            /* 让点击和触摸更平滑 */
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            /* 柔和的渐变背景，现代移动风格，同时保证文字醒目 */
+            background: linear-gradient(145deg, #f9f3e6 0%, #ffe6d5 100%);
+            min-height: 100vh;
+            /* 使用flex让内容完美垂直居中 */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', 'Noto Sans', sans-serif;
+            padding: 1.5rem;  /* 确保边缘有呼吸空间 */
+        }
+
+        /* 核心文字卡片容器：像柔软的豆子般圆润 */
+        .message-card {
+            background: rgba(255, 250, 240, 0.96);
+            backdrop-filter: blur(2px);
+            border-radius: 64px 48px 72px 48px;
+            /* 暖色阴影，增加立体感且不失轻盈 */
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.25), 0 4px 12px rgba(0, 0, 0, 0.05);
+            padding: 2.2rem 1.8rem;
+            width: 100%;
+            max-width: 440px;
+            text-align: center;
+            transition: all 0.2s ease;
+            border: 1px solid rgba(255, 220, 180, 0.6);
+        }
+
+        /* 主文字样式：醒目、温暖、带一点点俏皮 */
+        .main-text {
+            font-size: clamp(2.2rem, 10vw, 3.8rem);
+            font-weight: 800;
+            letter-spacing: 0.02em;
+            color: #6b3e1f;
+            background: linear-gradient(135deg, #b45f2b, #7a3e12);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-shadow: 2px 2px 12px rgba(210, 120, 40, 0.15);
+            line-height: 1.3;
+            margin-bottom: 0.5rem;
+            word-break: keep-all;   /* 保证完整词语不被随意断行 */
+        }
+
+        /* 如果用户手机字体较大或需要强调，增加轻微点缀 */
+        .sub-cute {
+            display: inline-block;
+            margin-top: 0.75rem;
+            font-size: 0.9rem;
+            color: #c28147;
+            background: #fff2e6;
+            padding: 0.3rem 1rem;
+            border-radius: 60px;
+            font-weight: 500;
+            opacity: 0.85;
+            backdrop-filter: blur(2px);
+        }
+
+        /* 增加一点可爱的动态微交互 (非必须，但让页面有活力度) */
+        @keyframes gentlePulse {
+            0% { transform: scale(1);}
+            50% { transform: scale(1.01);}
+            100% { transform: scale(1);}
+        }
+
+        .message-card:hover {
+            animation: gentlePulse 0.6s ease-in-out;
+        }
+
+        /* 针对极窄设备（<360px）调整内边距 */
+        @media (max-width: 380px) {
+            .message-card {
+                padding: 1.8rem 1.2rem;
+                border-radius: 48px 36px 56px 36px;
+            }
+            .sub-cute {
+                font-size: 0.8rem;
+                padding: 0.2rem 0.8rem;
+            }
+        }
+
+        /* 深色模式适配（如果用户开启深色模式，背景依然温暖但降低对比度）*/
+        @media (prefers-color-scheme: dark) {
+            body {
+                background: linear-gradient(135deg, #2a241e, #1f1b16);
+            }
+            .message-card {
+                background: rgba(35, 30, 26, 0.92);
+                border-color: rgba(180, 120, 70, 0.4);
+                box-shadow: 0 20px 35px -10px rgba(0,0,0,0.5);
+            }
+            .main-text {
+                background: linear-gradient(135deg, #f3bc7c, #e59b5e);
+                background-clip: text;
+                -webkit-background-clip: text;
+                color: transparent;
+                text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            }
+            .sub-cute {
+                background: #3e2c1f;
+                color: #f3bc7c;
+            }
+        }
+
+        /* 确保触摸区域舒适，无意外滚动 */
+        html {
+            height: -webkit-fill-available;
+        }
+        body {
+            min-height: -webkit-fill-available;
+        }
+    </style>
+</head>
+<body>
+    <div class="message-card">
+        <!-- 核心显示文字：豆昕也太豆了  符合要求且醒目美观 -->
+        <div class="main-text">豆昕也太豆了</div>
+        <!-- 下方加了一个轻量趣味装饰，不干扰主文字，但让页面更完整，如果你希望完全无其他字可删此行，但保留不影响阅读 -->
+        <div class="sub-cute">✨ 豆趣横生 ✨</div>
+    </div>
+</body>
+</html>
